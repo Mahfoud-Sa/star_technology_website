@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Technology | Laptop Listings</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- HEADER BAR --- */
+    header {
+      background-color: #0078d7;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 1.8em;
+    }
+
+    .header-info {
+      text-align: right;
+      font-size: 0.9em;
+      line-height: 1.5;
+    }
+
+    /* --- HEADER SLIDER --- */
+    .header-slider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      height: 300px;
+    }
+
+    .header-slider img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .header-slider img.active {
+      display: block;
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slider-arrow.left { left: 15px; }
+    .slider-arrow.right { right: 15px; }
+
+    /* --- MAIN CONTENT --- */
+    h2 {
+      text-align: center;
+      color: #333;
+      margin: 25px 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      gap: 20px;
+      padding: 0 20px 40px;
+    }
+
+    .laptop-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+      flex: 3;
+    }
+
+    .laptop-card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .laptop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .image-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .carousel-images img {
+      width: 100%;
+      display: none;
+      border-radius: 10px;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .carousel-images img.active {
+      display: block;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+
+    .laptop-name {
+      font-size: 1.4em;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .laptop-model {
+      color: #555;
+      margin: 5px 0 10px;
+      font-size: 0.95em;
+    }
+
+    .rating {
+      color: #f5b301;
+      font-size: 1.1em;
+      margin-bottom: 5px;
+    }
+
+    .rating span {
+      color: #333;
+      font-size: 0.9em;
+      margin-left: 8px;
+    }
+
+    ul.features {
+      list-style-type: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    ul.features li {
+      padding: 5px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.95em;
+      color: #444;
+    }
+
+    .price {
+      font-size: 1.1em;
+      color: #0078d7;
+      font-weight: bold;
+      margin: 10px 0 5px;
+    }
+
+    .offer {
+      color: #d9534f;
+      font-size: 0.9em;
+    }
+
+    .financing {
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* --- FILTER SIDEBAR --- */
+    .filter-sidebar {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      flex: 1;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+
+    .filter-group h3 {
+      font-size: 1.1em;
+      color: #0078d7;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 0.9em;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    input[type="range"] { width: 100%; }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    @media (max-width: 1000px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .filter-sidebar {
+        position: relative;
+        top: 0;
+        order: -1;
+      }
+
+      .header-info {
+        text-align: left;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <h1>⭐ Star Technology</h1>
+    </div>
+    <div class="header-info">
+      <div><strong>Location:</strong> Hadramout, Mukalla, Alsharig</div>
+      <div><strong>Phone:</strong> +967 777 123 456</div>
+    </div>
+  </header>
+
+  <!-- HEADER SLIDER -->
+  <div class="header-slider">
+    <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps/15-9530/non-touch/laptop-xps-15-9530-non-touch-black-gallery-1.psd?fmt=png-alpha&hei=600&wid=1200" class="active">
+    <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude/14-7440/laptop-latitude-14-7440-grey-gallery-1.psd?fmt=png-alpha&hei=600&wid=1200">
+    <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/dell-plus/db16255/media-gallery/non-touch/laptop-dell-plus-db16255nt-ice-bl-fpr-gallery-5.psd?fmt=png-alpha&hei=600&wid=1200">
+    <button class="slider-arrow left">&#10094;</button>
+    <button class="slider-arrow right">&#10095;</button>
+  </div>
+
+  <h2>Available Laptops</h2>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <!-- Laptop List -->
+    <div class="laptop-list">
+      <!-- DELL -->
+      <div class="laptop-card">
+        <div class="image-carousel">
+          <div class="carousel-images">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/dell-plus/db16255/media-gallery/non-touch/laptop-dell-plus-db16255nt-ice-bl-fpr-gallery-5.psd?fmt=png-alpha&hei=804&wid=979" class="active">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude/14-7440/laptop-latitude-14-7440-grey-gallery-1.psd?fmt=png-alpha&hei=804&wid=979">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps/15-9530/non-touch/laptop-xps-15-9530-non-touch-black-gallery-1.psd?fmt=png-alpha&hei=804&wid=979">
+          </div>
+          <button class="arrow left">&#10094;</button>
+          <button class="arrow right">&#10095;</button>
+        </div>
+        <div class="laptop-name">Dell Inspiron X16</div>
+        <div class="laptop-model">Intel® Core™ i7 | 16GB RAM | 16" | Gen 13 | Dell</div>
+        <div class="rating">★★★★☆ <span>4.5 (1206 reviews)</span></div>
+        <ul class="features">
+          <li>Touch Screen</li>
+          <li>Copilot+ AI Ready</li>
+          <li>Up to 20 hrs battery life</li>
+        </ul>
+        <div class="price">$649.99</div>
+        <div class="offer">Available • New</div>
+      </div>
+
+      <!-- HP -->
+      <div class="laptop-card">
+        <div class="image-carousel">
+          <div class="carousel-images">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps/15-9530/non-touch/laptop-xps-15-9530-non-touch-black-gallery-1.psd?fmt=png-alpha&hei=804&wid=979" class="active">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude/14-7440/laptop-latitude-14-7440-grey-gallery-1.psd?fmt=png-alpha&hei=804&wid=979">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/dell-plus/db16255/media-gallery/non-touch/laptop-dell-plus-db16255nt-ice-bl-fpr-gallery-5.psd?fmt=png-alpha&hei=804&wid=979">
+          </div>
+          <button class="arrow left">&#10094;</button>
+          <button class="arrow right">&#10095;</button>
+        </div>
+        <div class="laptop-name">HP Spectre 16</div>
+        <div class="laptop-model">Intel® Core™ i5 | 8GB RAM | 15" | Gen 12 | HP</div>
+        <div class="rating">★★★★★ <span>4.8 (985 reviews)</span></div>
+        <ul class="features">
+          <li>Touch Screen</li>
+          <li>Pen Support</li>
+          <li>18 hrs battery life</li>
+        </ul>
+        <div class="price">$799.99</div>
+        <div class="offer">Available • New</div>
+      </div>
+
+      <!-- LENOVO -->
+      <div class="laptop-card">
+        <div class="image-carousel">
+          <div class="carousel-images">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude/14-7440/laptop-latitude-14-7440-grey-gallery-1.psd?fmt=png-alpha&hei=804&wid=979" class="active">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps/15-9530/non-touch/laptop-xps-15-9530-non-touch-black-gallery-1.psd?fmt=png-alpha&hei=804&wid=979">
+            <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/dell-plus/db16255/media-gallery/non-touch/laptop-dell-plus-db16255nt-ice-bl-fpr-gallery-5.psd?fmt=png-alpha&hei=804&wid=979">
+          </div>
+          <button class="arrow left">&#10094;</button>
+          <button class="arrow right">&#10095;</button>
+        </div>
+        <div class="laptop-name">Lenovo Yoga Pro 9i</div>
+        <div class="laptop-model">Intel® Core™ i9 | 32GB RAM | 17" | Gen 14 | Lenovo</div>
+        <div class="rating">★★★★☆ <span>4.4 (1570 reviews)</span></div>
+        <ul class="features">
+          <li>Touch Screen</li>
+          <li>Copilot+ AI</li>
+          <li>19 hrs battery life</li>
+        </ul>
+        <div class="price">$1,099.99</div>
+        <div class="offer">Available • Second Hand</div>
+      </div>
+    </div>
+
+    <!-- Filter Sidebar -->
+    <div class="filter-sidebar">
+      <div class="filter-group">
+        <h3>RAM (GB)</h3>
+        <label>0 - 32 GB</label>
+        <input type="range" min="0" max="32" step="1" value="16">
+      </div>
+      <div class="filter-group">
+        <h3>Processor Core</h3>
+        <label><input type="checkbox">Intel i3</label>
+        <label><input type="checkbox">Intel i5</label>
+        <label><input type="checkbox">Intel i7</label>
+        <label><input type="checkbox">Intel i9</label>
+        <label><input type="checkbox">AMD Ryzen</label>
+      </div>
+      <div class="filter-group">
+        <h3>Screen Size</h3>
+        <label><input type="checkbox">13"</label>
+        <label><input type="checkbox">14"</label>
+        <label><input type="checkbox">15"</label>
+        <label><input type="checkbox">16"</label>
+        <label><input type="checkbox">17"</label>
+      </div>
+      <div class="filter-group">
+        <h3>Generation</h3>
+        <label><input type="checkbox">11th Gen</label>
+        <label><input type="checkbox">12th Gen</label>
+        <label><input type="checkbox">13th Gen</label>
+        <label><input type="checkbox">14th Gen</label>
+      </div>
+      <div class="filter-group">
+        <h3>Company</h3>
+        <label><input type="checkbox">Dell</label>
+        <label><input type="checkbox">Lenovo</label>
+        <label><input type="checkbox">Toshiba</label>
+        <label><input type="checkbox">HP</label>
+        <label><input type="checkbox">Acer</label>
+      </div>
+      <div class="filter-group">
+        <h3>Properties</h3>
+        <label><input type="checkbox">Touch Screen</label>
+        <label><input type="checkbox">Pen Support</label>
+      </div>
+      <div class="filter-group">
+        <h3>Availability</h3>
+        <label><input type="checkbox">In Stock</label>
+        <label><input type="checkbox">Out of Stock</label>
+      </div>
+      <div class="filter-group">
+        <h3>State</h3>
+        <label><input type="checkbox">New</label>
+        <label><input type="checkbox">Second Hand</label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Header slider
+    const headerImages = document.querySelectorAll('.header-slider img');
+    let headerIndex = 0;
+    const showHeaderImage = index => {
+      headerImages.forEach((img, i) => img.classList.toggle('active', i === index));
+    };
+    document.querySelector('.slider-arrow.left').addEventListener('click', () => {
+      headerIndex = (headerIndex === 0) ? headerImages.length - 1 : headerIndex - 1;
+      showHeaderImage(headerIndex);
+    });
+    document.querySelector('.slider-arrow.right').addEventListener('click', () => {
+      headerIndex = (headerIndex + 1) % headerImages.length;
+      showHeaderImage(headerIndex);
+    });
+    setInterval(() => {
+      headerIndex = (headerIndex + 1) % headerImages.length;
+      showHeaderImage(headerIndex);
+    }, 4000);
+
+    // Laptop carousels
+    document.querySelectorAll('.laptop-card').forEach(card => {
+      const images = card.querySelectorAll('.carousel-images img');
+      let currentIndex = 0;
+      const showImage = index => {
+        images.forEach((img, i) => img.classList.toggle('active', i === index));
+      };
+      card.querySelector('.arrow.left').addEventListener('click', () => {
+        currentIndex = (currentIndex === 0) ? images.length - 1 : currentIndex - 1;
+        showImage(currentIndex);
+      });
+      card.querySelector('.arrow.right').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+      });
+    });
+  </script>
+</body>
+</html>
